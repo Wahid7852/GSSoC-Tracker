@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+dist
+.turbo
+.vercel
+.env
+.env*.local
+coverage
+*.tsbuildinfo
+.DS_Store
+.playwright-mcp
+*.log
+*.png
+*.jpg
+*.jpeg
+*.gif

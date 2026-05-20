@@ -1,0 +1,7 @@
+{
+  "buildCommand": "pnpm build",
+  "outputDirectory": "apps/web/.next",
+  "devCommand": "pnpm dev",
+  "framework": "nextjs",
+  "installCommand": "pnpm install"
+}
