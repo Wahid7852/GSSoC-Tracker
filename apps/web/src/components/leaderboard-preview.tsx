@@ -55,7 +55,10 @@ export function LeaderboardPreview({ entries }: { entries: LeaderboardEntry[] })
                   </TableCell>
                   <TableCell className="text-right font-mono">{entry.score}</TableCell>
                   <TableCell className="hidden sm:table-cell">
-                    <ConfidencePill confidence={entry.confidence} />
+                    <ConfidencePill
+                      confidence={entry.confidence}
+                      reasons={entry.confidenceReasons}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

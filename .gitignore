@@ -11,6 +11,9 @@ coverage
 .DS_Store
 .playwright-mcp
 *.log
+gssoc-leaderboard.html
+gssoc-leaderboard.json
+script-*.txt
 *.png
 *.jpg
 *.jpeg

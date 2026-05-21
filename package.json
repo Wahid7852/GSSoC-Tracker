@@ -6,9 +6,17 @@
   "scripts": {
     "dev": "pnpm --filter @gssoc-tracker/web dev",
     "build": "pnpm --filter @gssoc-tracker/web build",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "fetch:gssoc": "tsx fetch-gssoc-data.ts",
+    "scan:contributors": "tsx scan-all-contributors.ts",
+    "scan:debug": "tsx debug-user-scan.ts"
+  },
+  "dependencies": {
+    "@gssoc-tracker/core": "workspace:*"
   },
   "devDependencies": {
+    "dotenv": "^17.4.2",
+    "tsx": "^4.22.3",
     "typescript": "^5.8.3"
   }
 }

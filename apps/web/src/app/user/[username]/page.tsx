@@ -8,7 +8,7 @@ import {
   Trophy
 } from "lucide-react";
 
-import { ConfidencePill } from "@/components/confidence-pill";
+import { ConfidencePill, ConfidenceReasons } from "@/components/confidence-pill";
 import { PrCard } from "@/components/pr-card";
 import { SearchForm } from "@/components/search-form";
 import { StatCard } from "@/components/stat-card";
@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getUserAnalysis } from "@/lib/server/analyzer";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function UserPage({
   params
@@ -34,7 +34,10 @@ export default async function UserPage({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-mono text-sm uppercase text-primary">Contributor</p>
-              <ConfidencePill confidence={analysis.confidence} />
+              <ConfidencePill
+                confidence={analysis.confidence}
+                reasons={analysis.confidenceReasons}
+              />
             </div>
             <h1 className="mt-2 break-words text-4xl font-semibold tracking-normal">
               {analysis.username}
@@ -94,6 +97,14 @@ export default async function UserPage({
                 <p>conflicts: -30%</p>
                 <p>draft merged PR: -20%</p>
                 <p>invalid/spam/ai-slop: 0</p>
+              </CardContent>
+            </Card>
+            <Card className="border-border bg-card/75">
+              <CardHeader>
+                <CardTitle className="font-mono text-base uppercase">Confidence</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ConfidenceReasons reasons={analysis.confidenceReasons} />
               </CardContent>
             </Card>
             <Card className="border-border bg-card/75">

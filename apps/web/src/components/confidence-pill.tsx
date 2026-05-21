@@ -12,14 +12,47 @@ const tone: Record<Confidence, string> = {
 
 export function ConfidencePill({
   confidence,
+  reasons,
   className
 }: {
   confidence: Confidence;
+  reasons?: string[];
   className?: string;
 }) {
+  const title =
+    reasons && reasons.length > 0 ? reasons.join(" · ") : undefined;
+
   return (
-    <Badge variant="outline" className={cn("font-mono", tone[confidence], className)}>
+    <Badge
+      variant="outline"
+      title={title}
+      className={cn("font-mono", tone[confidence], className)}
+    >
       {confidence}
     </Badge>
+  );
+}
+
+export function ConfidenceReasons({
+  reasons,
+  className
+}: {
+  reasons: string[];
+  className?: string;
+}) {
+  if (reasons.length === 0) {
+    return (
+      <p className={cn("text-xs text-muted-foreground", className)}>
+        No confidence notes yet.
+      </p>
+    );
+  }
+
+  return (
+    <ul className={cn("list-disc space-y-1 pl-4 text-xs text-muted-foreground", className)}>
+      {reasons.map((reason) => (
+        <li key={reason}>{reason}</li>
+      ))}
+    </ul>
   );
 }

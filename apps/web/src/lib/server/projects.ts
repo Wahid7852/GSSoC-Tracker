@@ -1,4 +1,4 @@
-import "server-only";
+// import "server-only";
 
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -9,7 +9,7 @@ import {
   type OfficialProject
 } from "@gssoc-tracker/core";
 
-import { isFresh, setCache, trackerCache } from "./cache";
+import { isFresh, setCache, getTrackerCache } from "./cache";
 
 const PROJECT_CACHE_FILE = join(tmpdir(), "gssoc-tracker-projects-cache.json");
 
@@ -50,13 +50,14 @@ async function writeProjectCacheFile(projects: OfficialProject[]): Promise<void>
 }
 
 export async function getOfficialProjects(): Promise<OfficialProject[]> {
-  if (isFresh(trackerCache.projects)) {
-    return trackerCache.projects.value;
+  const cache = await getTrackerCache();
+  if (isFresh(cache.projects)) {
+    return cache.projects.value;
   }
 
   const persisted = await readProjectCacheFile();
   if (persisted) {
-    trackerCache.projects = setCache(persisted);
+    cache.projects = setCache(persisted);
     return persisted;
   }
 
@@ -65,7 +66,8 @@ export async function getOfficialProjects(): Promise<OfficialProject[]> {
 
 export async function refreshOfficialProjects(): Promise<OfficialProject[]> {
   const projects = await fetchOfficialProjectsFromSource();
-  trackerCache.projects = setCache(projects);
+  const cache = await getTrackerCache();
+  cache.projects = setCache(projects);
   await writeProjectCacheFile(projects);
   return projects;
 }

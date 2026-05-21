@@ -1,5 +1,57 @@
 export type Difficulty = "beginner" | "intermediate" | "advanced" | "critical";
 
+export interface GssocLeaderboardEntry {
+  creator_id: string;
+  full_name: string | null;
+  github_url: string | null;
+  github_user: string | null;
+  linkedin_url: string | null;
+  city: string | null;
+  college: string | null;
+  your_role: string | null;
+  roles: string[];
+  accepted_roles: string[];
+  tech_stack: string[];
+  tracks: string[];
+  project_name: string | null;
+  project_repo: string | null;
+  score: number;
+  role_scores: {
+    contributor: number;
+    mentor: number;
+    project_admin: number;
+    ambassador: number;
+  };
+  contributor_score: number;
+  mentor_score: number;
+  project_admin_score: number;
+  ambassador_score: number;
+  computed_at: string;
+  rank: number;
+  displayScore: number;
+}
+
+export interface GssocLeaderboardResponse {
+  participants: GssocLeaderboardEntry[];
+  total: number;
+  page: number;
+  pages: number;
+  limit: number;
+  role: string;
+  q: string;
+  role_counts: {
+    all: number;
+    contributor: number;
+    mentor: number;
+    project_admin: number;
+    ambassador: number;
+  };
+  config: Record<string, unknown>;
+  source: string;
+  needs_refresh: boolean;
+  lastUpdated: string;
+}
+
 export type Quality = "clean" | "exceptional";
 
 export type ContributionType =
@@ -131,6 +183,7 @@ export interface UserAnalysis {
   totalScore: number;
   rank: number | null;
   confidence: Confidence;
+  confidenceReasons: string[];
   mergedPrCount: number;
   officialMergedPrCount: number;
   skippedPrCount: number;
@@ -142,10 +195,16 @@ export interface UserAnalysis {
 
 export interface LeaderboardEntry {
   username: string;
+  /** Official GSSoC leaderboard score (preserved after GitHub scan). */
   score: number;
+  /** Score from this tracker's PR validation (set after scan). */
+  trackerScore?: number;
   rank: number;
   prCount: number;
   flaggedPrCount: number;
   confidence: Confidence;
+  confidenceReasons: string[];
+  /** Set after a successful GitHub PR scan. */
+  githubScannedAt?: string;
   updatedAt: string;
 }

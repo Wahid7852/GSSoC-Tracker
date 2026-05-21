@@ -5,10 +5,12 @@ import { LeaderboardPreview } from "@/components/leaderboard-preview";
 import { SearchForm } from "@/components/search-form";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { getLeaderboard } from "@/lib/server/analyzer";
+import { getTopLeaderboardEntries } from "@/lib/server/analyzer";
 
-export default function HomePage() {
-  const entries = getLeaderboard();
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const entries = await getTopLeaderboardEntries(10);
 
   return (
     <main className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8">

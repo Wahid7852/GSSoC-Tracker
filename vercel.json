@@ -1,7 +1,16 @@
 {
   "buildCommand": "pnpm build",
-  "outputDirectory": "apps/web/.next",
   "devCommand": "pnpm dev",
   "framework": "nextjs",
-  "installCommand": "pnpm install"
+  "installCommand": "pnpm install",
+  "crons": [
+    {
+      "path": "/api/leaderboard/refresh",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/scan-leaderboard",
+      "schedule": "0 * * * *"
+    }
+  ]
 }
